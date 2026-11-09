@@ -1,6 +1,12 @@
 {
+  "redirects": [
+    { "source": "/a16z/books", "destination": "/books", "permanent": true },
+    { "source": "/a16z/books/:path*", "destination": "/books/:path*", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/story", "destination": "/story.html" },
-    { "source": "/now", "destination": "/now.html" }
+    { "source": "/story/", "destination": "/story.html" },
+    { "source": "/now", "destination": "/now.html" },
+    { "source": "/now/", "destination": "/now.html" }
   ]
 }

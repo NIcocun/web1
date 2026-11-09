@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Reading Train · Every book Nico has read</title>
 <meta name="description" content="Every book Nico Perez Diaz has read, on a train through the countries he has lived in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicolas Perez Diaz">
+<meta property="og:url" content="https://nicocun.com/books/">
+<meta property="og:title" content="The Reading Train: 284 books you can walk through">
+<meta property="og:description" content="Every book I have read, on a train rolling through the countries I lived in. Walk down the carriage, pull one off the shelf, read what I thought of it.">
+<meta property="og:image" content="https://nicocun.com/books/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inside the train carriage: a Rishikesh platform sign through the windows, red seats along the aisle, and shelves of book covers down the right-hand wall">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Reading Train: 284 books you can walk through">
+<meta name="twitter:description" content="Every book I have read, on a train rolling through the countries I lived in. Walk down the carriage and pull one off the shelf.">
+<meta name="twitter:image" content="https://nicocun.com/books/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -121,7 +134,7 @@ button{cursor:pointer}
   </div></div>
 </noscript>
 <div class="hud">
-  <a class="pill" href="/a16z/">← Portfolio</a>
+  <a class="pill" href="/">← Nico</a>
   <div class="hudr">
     <button class="pill" id="sndBtn" aria-pressed="false">🔇 Sound</button>
     <button class="pill" id="indexBtn" aria-controls="drawer" aria-expanded="false">All books</button>
@@ -141,7 +154,7 @@ button{cursor:pointer}
       <div><b id="sPages"></b><span>pages</span></div>
     </div>
     <p class="how">Bigger covers got more stars. Glowing ones got five. Drag to look around, tap the floor to walk down the car, tap any cover to read my review. In a hurry? "All books" lists everything.</p>
-    <p class="how">Same 284 books, at dusk in a Bali shala? <a href="/a16z/books/shala/">Walk in there instead &rarr;</a></p>
+    <p class="how">Same 284 books, at dusk in a Bali shala? <a href="/books/shala/">Walk in there instead &rarr;</a></p>
     <div class="row">
       <button class="btn" id="enter">Board the train</button>
       <button class="lnk" id="startHere">Start with the life changers</button>
@@ -541,14 +554,21 @@ function scatter(G,R,L,tuftCol,bushCol,rockCol,n){
   const tms=[0,0,0].map(()=>jit(tuftCol,R,.18)), bms=[0,0].map(()=>jit(bushCol,R,.2)), rm=M(rockCol);
   // low scrubby domes rather than cones — cones at this size read as pyramids
   for(let k=0;k<n;k++){ const sc=.35+R()*.6;
-    add(G,tg,tms[(R()*3)|0],-7-R()*68,GROUND_Y+.1*sc,-L/2+R()*L,0,R()*6.28,0,sc*1.4,sc*.6,sc*1.4); }
-  for(let k=0;k<n/6;k++){ const sc=.7+R()*1.5, x=-6-R()*55, z=-L/2+R()*L;
+    add(G,tg,tms[(R()*3)|0],-7-R()*68,GROUND_Y+.1*sc,zMid(R,L),0,R()*6.28,0,sc*1.4,sc*.6,sc*1.4); }
+  for(let k=0;k<n/6;k++){ const sc=.7+R()*1.5, x=-6-R()*55, z=zMid(R,L);
     shade(G,x,z,sc*.8); add(G,bg,bms[(R()*2)|0],x,GROUND_Y+.26*sc,z,0,R()*6.28,0,sc,sc*.7,sc); }
   for(let k=0;k<n/6;k++){ const sc=.5+R()*1.3;
-    add(G,rg,rm,-5-R()*50,GROUND_Y-.08,-L/2+R()*L,0,R()*6.28,0,sc,sc*.5,sc*.8); }
+    add(G,rg,rm,-5-R()*50,GROUND_Y-.08,zMid(R,L),0,R()*6.28,0,sc,sc*.5,sc*.8); }
 }
-function palm3(G,x,z,h=7){ shade(G,x,z,1.7); add(G,cyl(.15,.25,h,6),mat.trunk,x,h/2+GROUND_Y+.6,z,0,0,.08); for(let k=0;k<7;k++){ const a=k/7*Math.PI*2; add(G,cone(.5,4,4),mat.leaf,x+Math.cos(a)*1.4,h-.3,z+Math.sin(a)*1.4,Math.sin(a)*1.25,0,-Math.cos(a)*1.25,1,1,.3); } }
-function blob(G,x,z,r,m,trunk=true){ shade(G,x,z,r*1.25); if(trunk) add(G,cyl(.2,.3,r*1.2,6),mat.trunk,x,r*.6,z); add(G,sph(r,8,6),m,x,r*1.5,z); add(G,sph(r*.75,8,6),m,x+r*.6,r*1.2,z+r*.3); add(G,sph(r*.7,8,6),m,x-r*.6,r*1.25,z-r*.2); }
+function palm3(G,x,z,h=7){ shade(G,x,z,1.7);
+  add(G,cyl(.15,.25,h,6),mat.trunk,x,GROUND_Y+h/2,z,0,0,.08);
+  for(let k=0;k<7;k++){ const a=k/7*Math.PI*2;
+    add(G,cone(.5,4,4),mat.leaf,x+Math.cos(a)*1.4,GROUND_Y+h-.3,z+Math.sin(a)*1.4,Math.sin(a)*1.25,0,-Math.cos(a)*1.25,1,1,.3); } }
+function blob(G,x,z,r,m,trunk=true){ shade(G,x,z,r*1.25);
+  if(trunk) add(G,cyl(.2,.3,r*1.2,6),mat.trunk,x,GROUND_Y+r*.6,z);
+  add(G,sph(r,8,6),m,x,GROUND_Y+r*1.5,z);
+  add(G,sph(r*.75,8,6),m,x+r*.6,GROUND_Y+r*1.2,z+r*.3);
+  add(G,sph(r*.7,8,6),m,x-r*.6,GROUND_Y+r*1.25,z-r*.2); }
 function mountain(G,x,z,r,h,m,cap){ add(G,cone(r,h,16),m,x,h/2-1,z); if(cap) add(G,cone(r*.32,h*.32,16),mat.snow,x,h-1-h*.16+.05,z); }
 function stationSign3(G,x,z,r){ const t=canvasTex(512,160,(g,w,h)=>{ g.fillStyle="#fbfaf5"; g.fillRect(0,0,w,h); g.strokeStyle="#1d2b24"; g.lineWidth=12; g.strokeRect(6,6,w-12,h-12); r.flagCols.forEach((c,k)=>{ g.fillStyle=c; g.fillRect(12,12+k*((h-24)/r.flagCols.length),46,(h-24)/r.flagCols.length); });
     g.fillStyle="#1d2b24"; g.textAlign="center"; g.textBaseline="middle"; let fs=70; g.font=`800 ${fs}px 'Bricolage Grotesque', Arial, sans-serif`; while(g.measureText(r.stop).width>400&&fs>24){ fs-=2; g.font=`800 ${fs}px 'Bricolage Grotesque', Arial, sans-serif`; } g.fillText(r.stop,w/2+26,h/2-8);
@@ -632,33 +652,116 @@ function beast(G,x,z,sc,bodyM,rot,o){
   shade(G,x,z,1.05*sc,.62);
 }
 
+
+/* The join between two regions used to be a hard line straight across the
+   ground. Lay a band of the neighbour's colour over each end, fading out,
+   so the border reads as a gradient instead. */
+function edgeBlend(G,i,L){
+  const n=REGIONS.length, band=22;
+  function strip(colHex, zc, reverse){
+    const c=parseInt(colHex.slice(1),16), rr=(c>>16)&255, gg=(c>>8)&255, bb=c&255;
+    const t=canvasTex(4,128,(g,w,h)=>{
+      const gr=g.createLinearGradient(0,0,0,h);
+      const a=reverse?[0,1]:[1,0];
+      gr.addColorStop(0,`rgba(${rr},${gg},${bb},${a[0]})`);
+      gr.addColorStop(1,`rgba(${rr},${gg},${bb},${a[1]})`);
+      g.fillStyle=gr; g.fillRect(0,0,w,h);
+    });
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(300,band),
+      new THREE.MeshLambertMaterial({map:t,transparent:true,depthWrite:false}));
+    p.rotation.x=-Math.PI/2; p.position.set(-151,GROUND_Y+.015,zc); p.renderOrder=1; G.add(p);
+  }
+  strip(hexs(REGIONS[(i+1)%n].ground), -L/2+band/2, false);
+  strip(hexs(REGIONS[(i-1+n)%n].ground),  L/2-band/2, true);
+}
+// z biased toward the middle of a chunk, so scatter thins out near the joins
+function zMid(R,L){ return -L/2 + L*((R()+R())/2); }
+
+/* Contoured rice terraces: a solid stepped mound, each tier a flooded or
+   planted disc held up by an earth wall. Radius shrinks as it climbs, so it
+   reads as a hillside cut into contours rather than a stack of shelves. */
+function terraces(G,cx,cz,opt){
+  const {tiers=14,rMax=30,step=2.7,h=.78}=opt;
+  const waterM=new THREE.MeshLambertMaterial({color:0x9ac6cf,emissive:0x24424a});
+  const cropM =propMat("#5aa84a",["#4c9540","#6fbd5c","#3f7f3a"],3);
+  const wallM =propMat("#6d7a44",["#5c6a38","#7f8d52","#5a4e30"],2); wallM.side=THREE.DoubleSide;
+  for(let t=0;t<tiers;t++){
+    const r=rMax-t*step; if(r<1.6) break;
+    const y=GROUND_Y+t*h;
+    const wall=new THREE.Mesh(new THREE.CylinderGeometry(r,r+.3,h,22,1,true),wallM);
+    wall.position.set(cx,y-h/2+.02,cz); G.add(wall);
+    const pad=new THREE.Mesh(new THREE.CircleGeometry(r,22), t%2?cropM:waterM);
+    pad.rotation.x=-Math.PI/2; pad.position.set(cx,y+.02,cz); G.add(pad);
+  }
+}
+
+/* Karsts were a cylinder with a ball on top. Real limestone towers taper in
+   irregular steps and carry scrub on every shoulder. */
+function karst(G,x,z,h,R,bodyM,topM){
+  const segs=4; let r=7+R()*4, y=GROUND_Y;
+  for(let k=0;k<segs;k++){
+    const sh=h/segs*(.85+R()*.35), rt=r*(.62+R()*.18);
+    add(G,cyl(rt,r,sh,11),bodyM, x+(R()-.5)*1.8, y+sh/2, z+(R()-.5)*1.8, 0, R()*6.28, (R()-.5)*.05);
+    y+=sh; r=rt;
+  }
+  add(G,sph(r*1.05,12,9),bodyM,x,y-r*.3,z,0,0,0,1,.75,1);
+  for(let k=0;k<3;k++){                      // scrub clinging to the shoulders
+    const a=R()*6.28, rr=r*(.7+R()*.9), yy=y-R()*h*.45;
+    add(G,sph(1.5+R()*1.6,8,6),topM,x+Math.cos(a)*rr,yy,z+Math.sin(a)*rr,0,0,0,1,.6,1);
+  }
+}
+
+/* Random vegetation used to be dropped anywhere, which put trees through the
+   torii and the temples. Set pieces claim a radius; trees look for a clear spot. */
+function placer(R,L){
+  const taken=[];
+  return {
+    claim(x,z,r){ taken.push([x,z,r]); },
+    find(x0,xr,r){
+      for(let i=0;i<30;i++){
+        const x=x0-R()*xr, z=zMid(R,L);
+        let ok=true;
+        for(let t=0;t<taken.length;t++){
+          const d=taken[t];
+          if(Math.hypot(d[0]-x,d[1]-z) < d[2]+r){ ok=false; break; }
+        }
+        if(ok){ taken.push([x,z,r]); return [x,z]; }
+      }
+      return null;
+    }
+  };
+}
+
 function build(i){
   const r=REGIONS[i], G=new THREE.Group(); const L=CH_LEN, R=rnd(i*7+3);
+  const P=placer(R,L);
+  P.claim(-6,(r.name==="Japan"?6:r.name==="Kenya"?-6:0),5);   // the station sign
   const gt=groundTex(hexs(r.ground),r.spots); gt.repeat.set(400/34,L/34);
   const gnd=new THREE.Mesh(new THREE.PlaneGeometry(400,L),new THREE.MeshLambertMaterial({map:gt})); gnd.rotation.x=-Math.PI/2; gnd.position.set(-202,GROUND_Y,0); G.add(gnd);
   // rail bed
   add(G,bx(2.2,.1,L),M(0x7a7368),-1.6,-.55,0);
   ridges(G,R,r.ridge,L);
   mounds(G,R,L,hexs(r.ground),r.spots);
+  edgeBlend(G,i,L);
   telegraph(G,L);
   if(r.name==="Japan"){
     mountain(G,-170,-5,60,70,propMat("#7d97b8",["#6d87a8","#92a9c4","#5f7996"],2),true);
     // torii
-    const T=new THREE.Group(); add(T,cyl(.3,.35,7,10),mat.red,0,3.5,-2.6); add(T,cyl(.3,.35,7,10),mat.red,0,3.5,2.6); add(T,bx(.6,.6,8),mat.red,0,6.9,0); add(T,bx(.7,.35,9),mat.dark,0,7.4,0); add(T,bx(.4,.4,6),mat.red,0,5.8,0); T.position.set(-14,GROUND_Y,-12); G.add(T);
+    const T=new THREE.Group(); add(T,cyl(.3,.35,7,10),mat.red,0,3.5,-2.6); add(T,cyl(.3,.35,7,10),mat.red,0,3.5,2.6); add(T,bx(.6,.6,8),mat.red,0,6.9,0); add(T,bx(.7,.35,9),mat.dark,0,7.4,0); add(T,bx(.4,.4,6),mat.red,0,5.8,0); T.position.set(-14,GROUND_Y,-12); G.add(T); P.claim(-14,-12,6);
     shade(G,-14,-12,4.4,1.6);
     // pagoda
     const pagodaM=propMat("#8a3a2a",["#7a2f20","#a04a36","#6b261a"],2);
-    const P=new THREE.Group(); for(let k=0;k<5;k++){ const w=5-k*.7; add(P,bx(w*.65,1.6,w*.65),pagodaM,0,k*2.3+.8,0); add(P,cone(w*.85,1,4),mat.dark,0,k*2.3+2,0,0,Math.PI/4,0,1,.6,1);} add(P,cyl(.08,.08,3,6),mat.gold,0,13,0); P.position.set(-30,GROUND_Y,14); G.add(P);
+    const Pg=new THREE.Group(); for(let k=0;k<5;k++){ const w=5-k*.7; add(Pg,bx(w*.65,1.6,w*.65),pagodaM,0,k*2.3+.8,0); add(Pg,cone(w*.85,1,4),mat.dark,0,k*2.3+2,0,0,Math.PI/4,0,1,.6,1);} add(Pg,cyl(.08,.08,3,6),mat.gold,0,13,0); Pg.position.set(-30,GROUND_Y,14); G.add(Pg); P.claim(-30,14,7);
     shade(G,-30,14,4.2);
     const blossomM=propMat("#f4b6c8",["#e79fb6","#ffd0dd","#d98fa8"],3);
     const jGreen=propMat("#2f5a3a",["#275032","#3c6e46","#234429"],2);
-    for(let k=0;k<8;k++) blob(G,-9-R()*30,-L/2+R()*L,1.8+R(),blossomM);
-    for(let k=0;k<5;k++){ const x=-18-R()*25, z=-L/2+R()*L; shade(G,x,z,1.5); add(G,cone(1.6,6,9),jit(0x2f5a3a,R),x,2.4,z); }
+    for(let k=0;k<8;k++){ const p=P.find(-9,30,3); if(p) blob(G,p[0],p[1],1.8+R(),blossomM); }
+    for(let k=0;k<5;k++){ const p=P.find(-18,25,2.2); if(!p) continue; shade(G,p[0],p[1],1.5); add(G,cone(1.6,6,9),jit(0x2f5a3a,R),p[0],GROUND_Y+3,p[1]); }
     fence(G,L,0x6a5a3e);
     const jWall=propMat("#e8e2d2",["#d8d2c0","#f2eee2"],2), jRoof=propMat("#3b4149",["#2f343b","#4a515a"],2);
-    [[-17,-24,1],[-23,-19,.85],[-15,-14,.75]].forEach(([x,z,sc])=>house(G,x,z,sc,jWall,jRoof,R()*6.28));
-    paddy(G,-34,8,20,16,M(0x6b5a3a));
-    for(let k=0;k<10;k++) blob(G,-12-R()*34,-L/2+R()*L,1.2+R()*1.3,jGreen);
+    [[-17,-24,1],[-23,-19,.85],[-15,-14,.75]].forEach(([x,z,sc])=>{ P.claim(x,z,4.2*sc); house(G,x,z,sc,jWall,jRoof,R()*6.28); });
+    P.claim(-34,8,13); paddy(G,-34,8,20,16,M(0x6b5a3a));
+    for(let k=0;k<10;k++){ const p=P.find(-12,34,2.4); if(p) blob(G,p[0],p[1],1.2+R()*1.3,jGreen); }
     scatter(G,R,L,0x5d8f4c,0x3f7f3a,0x7d7f76,80);
   } else if(r.name==="India"){
     const himM=propMat("#8fa6c0",["#7e96b2","#a4b7cd","#718aa6"],2);
@@ -668,13 +771,13 @@ function build(i){
     add(G,bx(.7,9,.7),mat.orange,-19,4,-6); add(G,bx(.7,9,.7),mat.orange,-29,4,-6); add(G,bx(10,.3,1.4),mat.white,-24,1.2,-6);
     // temple spires
     const spireM=propMat("#e2863a",["#d1762c","#f0a160","#c06a26"],2);
-    [[-16,10,1],[-22,16,.75]].forEach(([x,z,s])=>{ shade(G,x,z,3*s); add(G,bx(4*s,3*s,4*s),spireM,x,1.5*s+GROUND_Y,z); add(G,cone(2.4*s,8*s,10),spireM,x,3*s+4*s+GROUND_Y,z); add(G,cone(.6*s,1.2*s,4),mat.red,x,3*s+8.2*s+GROUND_Y,z); });
-    for(let k=0;k<6;k++) palm3(G,-9-R()*20,-L/2+R()*L,6+R()*3);
+    [[-16,10,1],[-22,16,.75]].forEach(([x,z,s])=>{ P.claim(x,z,4.5*s); shade(G,x,z,3*s); add(G,bx(4*s,3*s,4*s),spireM,x,1.5*s+GROUND_Y,z); add(G,cone(2.4*s,8*s,10),spireM,x,3*s+4*s+GROUND_Y,z); add(G,cone(.6*s,1.2*s,4),mat.red,x,3*s+8.2*s+GROUND_Y,z); });
+    for(let k=0;k<6;k++){ const p=P.find(-9,20,2.2); if(p) palm3(G,p[0],p[1],6+R()*3); }
     fence(G,L,0x6b5c42);
     // riverside ashram: whitewashed blocks under saffron domes
     const ashM=propMat("#efe9dc",["#dfd8c6","#f8f4ea"],2), domeM=propMat("#e2863a",["#d1762c","#f0a160"],2);
     [[-17,-8,1.0],[-15.5,-2,.78],[-18.5,3,.62]].forEach(([x,z,sc])=>{
-      shade(G,x,z,3.2*sc);
+      P.claim(x,z,4*sc); shade(G,x,z,3.2*sc);
       add(G,bx(5*sc,3.4*sc,4*sc),ashM,x,GROUND_Y+1.7*sc,z);
       const dm=add(G,sph(2.1*sc,14,10),domeM,x,GROUND_Y+3.45*sc,z); dm.scale.y=.6;
       add(G,cone(.28*sc,1.2*sc,6),domeM,x,GROUND_Y+4.7*sc,z);
@@ -699,8 +802,8 @@ function build(i){
   } else if(r.name==="Kenya"){
     mountain(G,-190,0,80,55,propMat("#8aa0bd",["#7a91b0","#9db1ca","#6d84a4"],2),true);
     const acaciaM=propMat("#3f7f3a",["#35702f","#59993f","#2b5c28"],2);
-    for(let k=0;k<7;k++){ const x=-9-R()*35, z=-L/2+R()*L;
-      shade(G,x,z,3.4); add(G,cyl(.2,.3,4,6),mat.trunk,x,1.4,z); add(G,cyl(4,4,.8,12),acaciaM,x,3.8,z,0,0,0,1,1,.6); }
+    for(let k=0;k<7;k++){ const p=P.find(-9,35,4.6); if(!p) continue; const x=p[0], z=p[1];
+      shade(G,x,z,3.4); add(G,cyl(.2,.3,4,6),mat.trunk,x,GROUND_Y+2,z); add(G,cyl(4,4,.8,12),acaciaM,x,GROUND_Y+4.4,z,0,0,0,1,1,.6); }
     // giraffe
     const Gf=new THREE.Group(); add(Gf,bx(2.4,1.3,1),mat.giraffe,0,3.2,0); [[-.9,-.35],[-.9,.35],[.9,-.35],[.9,.35]].forEach(([a,b])=>add(Gf,cyl(.12,.12,2.6,6),mat.giraffe,a,1.3,b)); add(Gf,cyl(.25,.3,3,6),mat.giraffe,1.3,5.1,0,0,0,-.45); add(Gf,bx(.9,.45,.45),mat.giraffe,2.05,6.5,0); for(let k=0;k<8;k++) add(Gf,sph(.18,6,5),mat.spot,-1+k*.28,3.5+(k%2)*.3,.52); Gf.position.set(-12,GROUND_Y,4); Gf.rotation.y=-.4; G.add(Gf);
     shade(G,-12,4,2.1,.8);
@@ -710,7 +813,7 @@ function build(i){
     fence(G,L,0x6e5f45);
     const hole=new THREE.Mesh(new THREE.CircleGeometry(7,28),
       new THREE.MeshLambertMaterial({color:0x6f93a0,emissive:0x16292f}));
-    hole.rotation.x=-Math.PI/2; hole.position.set(-26,GROUND_Y+.05,10); G.add(hole);
+    hole.rotation.x=-Math.PI/2; hole.position.set(-26,GROUND_Y+.05,10); G.add(hole); P.claim(-26,10,9);
     const mudM=propMat("#8c7544",["#7a6539","#a08a55"],2);
     add(G,sph(8.4,20,10),mudM,-26,GROUND_Y-.35,10,0,0,0,1,.1,1);
     const zebM=M(0xeceae2), stripeM=M(0x2b2a2c);
@@ -726,12 +829,10 @@ function build(i){
   } else if(r.name==="Laos"){
     const karstM=propMat("#5f8f6a",["#4c7757","#79a584","#3d6447","#8c9e7a"],3);
     const karstTopM=propMat("#44724f",["#386242","#5c8c63"],2);
-    for(let k=0;k<9;k++){ const x=-60-R()*90, z=-L/2+R()*L, h=30+R()*30;
-      add(G,cyl(9,12,h,16),karstM,x,h/2-1,z); add(G,sph(9,16,12),karstM,x,h-1,z);
-      add(G,sph(9.3,16,12),karstTopM,x,h-1.8,z,0,0,0,1,.45,1); }
+    for(let k=0;k<10;k++) karst(G,-46-R()*100, zMid(R,L), 34+R()*34, R, karstM, karstTopM);
     const goldM=propMat("#d9a92a",["#c9991f","#ecc256","#b88a1b"],2);
-    [[-16,-8,1],[-24,10,.7]].forEach(([x,z,s])=>{ shade(G,x,z,4*s); add(G,bx(6*s,2*s,6*s),goldM,x,s+GROUND_Y,z); add(G,sph(2.6*s,16,10),goldM,x,2.4*s+GROUND_Y,z,0,0,0,1,.8,1); add(G,cone(.9*s,7*s,10),goldM,x,7*s+GROUND_Y,z); });
-    for(let k=0;k<5;k++) palm3(G,-9-R()*24,-L/2+R()*L,5+R()*3);
+    [[-16,-8,1],[-24,10,.7]].forEach(([x,z,s])=>{ P.claim(x,z,5*s); shade(G,x,z,4*s); add(G,bx(6*s,2*s,6*s),goldM,x,s+GROUND_Y,z); add(G,sph(2.6*s,16,10),goldM,x,2.4*s+GROUND_Y,z,0,0,0,1,.8,1); add(G,cone(.9*s,7*s,10),goldM,x,7*s+GROUND_Y,z); });
+    for(let k=0;k<5;k++){ const p=P.find(-9,24,2.2); if(p) palm3(G,p[0],p[1],5+R()*3); }
     for(let k=0;k<3;k++){ const z=18+k*1.2; add(G,cyl(.35,.45,1.6,8),mat.orange,-11,.2,z); add(G,sph(.3,8,6),M(0xb07a50),-11,1.2,z); }
     fence(G,L,0x5f5a3c);
     const riv=new THREE.Mesh(new THREE.PlaneGeometry(22,L),
@@ -748,23 +849,18 @@ function build(i){
   } else {
     mountain(G,-160,-8,55,75,propMat("#7e93a8",["#6e8399","#93a6ba","#5f7488"],2),false); add(G,sph(10,10,8),M(0xffffff),-160,78,-8,0,0,0,1.5,.6,1);
     // rice terraces
-    const terraceM=[propMat("#4f9a44",["#43883a","#66b25a"],2),propMat("#3f7f3a",["#356f31","#55964a"],2)];
-    for(let k=0;k<5;k++) add(G,bx(16-k*2.2,1,30),terraceM[k%2],-22-k*1.6,GROUND_Y+k*1,-12);
+    P.claim(-48,-10,31); terraces(G,-48,-10,{tiers:14,rMax:30,step:2.7,h:.78});
+    P.claim(-27,24,15); terraces(G,-27,24,{tiers:8,rMax:14,step:2.0,h:.7});
     // meru: tiered temple
     const brickM=propMat("#b9583a",["#a84a2e","#cb6f4f","#97402a"],2);
-    const Mr=new THREE.Group(); add(Mr,bx(3,2,3),brickM,0,1,0); for(let k=0;k<7;k++) add(Mr,cone(3.2-k*.35,1,4),mat.dark,0,2.3+k*1.1,0,0,Math.PI/4,0,1,.5,1); add(Mr,cyl(.15,.15,2+7*1.1,6),mat.trunk,0,5,0); Mr.position.set(-20,GROUND_Y,14); G.add(Mr);
+    const Mr=new THREE.Group(); add(Mr,bx(3,2,3),brickM,0,1,0); for(let k=0;k<7;k++) add(Mr,cone(3.2-k*.35,1,4),mat.dark,0,2.3+k*1.1,0,0,Math.PI/4,0,1,.5,1); add(Mr,cyl(.15,.15,2+7*1.1,6),mat.trunk,0,5,0); Mr.position.set(-20,GROUND_Y,14); G.add(Mr); P.claim(-20,14,5);
     shade(G,-20,14,3.4);
     // candi bentar split gate
-    [-1,1].forEach(d=>{ add(G,bx(2.4,7,2.2),brickM,-12,2.9,-2+d*2.6); add(G,cone(1.6,3,4),brickM,-12,7.8,-2+d*2.6,0,Math.PI/4,0); shade(G,-12,-2+d*2.6,1.7); });
-    for(let k=0;k<7;k++) palm3(G,-9-R()*28,-L/2+R()*L,6+R()*4);
+    [-1,1].forEach(d=>{ P.claim(-12,-2+d*2.6,2.6); add(G,bx(2.4,7,2.2),brickM,-12,2.9,-2+d*2.6); add(G,cone(1.6,3,4),brickM,-12,7.8,-2+d*2.6,0,Math.PI/4,0); shade(G,-12,-2+d*2.6,1.7); });
+    for(let k=0;k<7;k++){ const p=P.find(-9,28,2.4); if(p) palm3(G,p[0],p[1],6+R()*4); }
     fence(G,L,0x5d5a3a);
-    for(let k=0;k<3;k++){
-      const w=new THREE.Mesh(new THREE.PlaneGeometry(14-k*2.2,28),
-        new THREE.MeshLambertMaterial({color:0x8fb0a4,emissive:0x1b3129,transparent:true,opacity:.85}));
-      w.rotation.x=-Math.PI/2; w.position.set(-22-k*1.6,GROUND_Y+k*1+.56,-12); G.add(w);
-    }
     const umbM=M(0xf2e4c4);
-    [[-14,8],[-16.5,11]].forEach(([x,z])=>{
+    [[-14,8],[-16.5,11]].forEach(([x,z])=>{ P.claim(x,z,1.6);
       add(G,cyl(.07,.07,3.2,6),mat.trunk,x,GROUND_Y+1.6,z);
       const u=add(G,cone(1.1,.9,10),umbM,x,GROUND_Y+3.3,z); u.scale.y=.7;
       shade(G,x,z,1.1);
@@ -931,7 +1027,7 @@ $("rCopy").addEventListener("click",function(){
     if(card) card.innerHTML='<h1>The library could not load</h1><p>'+msg+'</p>';
     var i=document.getElementById("intro"); if(i) i.style.display="flex";
   }
-  fetch("/a16z/books/lib.json",{cache:"no-cache"}).then(function(r){
+  fetch("/books/lib.json",{cache:"no-cache"}).then(function(r){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.json();
   }).then(function(d){

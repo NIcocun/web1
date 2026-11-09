@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Shala Library · Every book Nico has read</title>
 <meta name="description" content="Every book Nico Perez Diaz has read, on the shelves of a Bali shala at dusk.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicolas Perez Diaz">
+<meta property="og:url" content="https://nicocun.com/books/shala/">
+<meta property="og:title" content="The Shala Library: 284 books at dusk in Bali">
+<meta property="og:description" content="Every book I have read, on the shelves of an open-air shala in Bali at dusk, with fireflies and lanterns. Walk in, pull one off the shelf, read what I thought of it.">
+<meta property="og:image" content="https://nicocun.com/books/shala/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open-air Bali shala at dusk, shelves of glowing book covers under a sign reading Life changers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Shala Library: 284 books at dusk in Bali">
+<meta name="twitter:description" content="Every book I have read, on the shelves of an open-air shala in Bali at dusk.">
+<meta name="twitter:image" content="https://nicocun.com/books/shala/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -117,7 +130,7 @@ button{cursor:pointer}
   </div></div>
 </noscript>
 <div class="hud">
-  <a class="pill" href="/a16z/">← Portfolio</a>
+  <a class="pill" href="/">← Nico</a>
   <div class="hudr">
     <button class="pill" id="sndBtn" aria-pressed="false">🔇 Sound</button>
     <button class="pill" id="indexBtn" aria-controls="drawer" aria-expanded="false">All books</button>
@@ -683,7 +696,7 @@ $("rCopy").addEventListener("click",function(){
     if(card) card.innerHTML='<h1>The library could not load</h1><p>'+msg+'</p>';
     var i=document.getElementById("intro"); if(i) i.style.display="flex";
   }
-  fetch("/a16z/books/lib.json",{cache:"no-cache"}).then(function(r){
+  fetch("/books/lib.json",{cache:"no-cache"}).then(function(r){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.json();
   }).then(function(d){
