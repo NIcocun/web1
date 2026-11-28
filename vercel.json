@@ -1,6 +1,9 @@
 {
   "redirects": [
-    { "source": "/a16z/books", "destination": "/books", "permanent": true },
+    { "source": "/a16z/books", "destination": "/books/", "permanent": true },
+    { "source": "/a16z/books/", "destination": "/books/", "permanent": true },
+    { "source": "/a16z/books/shala", "destination": "/books/shala/", "permanent": true },
+    { "source": "/a16z/books/shala/", "destination": "/books/shala/", "permanent": true },
     { "source": "/a16z/books/:path*", "destination": "/books/:path*", "permanent": true }
   ],
   "rewrites": [
