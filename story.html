@@ -24,14 +24,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF0E8; --ink:#1D2B24; --muted:#5A685F; --saffron:#D9901A; --line:#CDD3C5; --blank-bg:#F6E3BC;
+  --paper:#FFFFFF; --ink:#16181D; --muted:#5B606B; --saffron:#1F45C4; --line:#DDE1EA; --blank-bg:#E3EAFF;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--paper:#141C18; --ink:#E4E9DF; --muted:#9AA89F; --saffron:#EBA83A; --line:#2D3A33; --blank-bg:#4A3A17}
+  :root:not([data-theme="light"]){--paper:#FFFFFF; --ink:#16181D; --muted:#5B606B; --saffron:#1F45C4; --line:#DDE1EA; --blank-bg:#E3EAFF}
 }
-:root[data-theme="dark"]{--paper:#141C18; --ink:#E4E9DF; --muted:#9AA89F; --saffron:#EBA83A; --line:#2D3A33; --blank-bg:#4A3A17}
+:root[data-theme="dark"]{--paper:#FFFFFF; --ink:#16181D; --muted:#5B606B; --saffron:#1F45C4; --line:#DDE1EA; --blank-bg:#E3EAFF}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0; background:var(--paper); color:var(--ink); font-family:"Literata",Georgia,"Times New Roman",serif; font-size:1.075rem; line-height:1.65; -webkit-font-smoothing:antialiased}
@@ -86,7 +86,7 @@ footer{color:var(--muted); font-size:.85rem; margin-top:4rem}
 .story p{margin:0 0 1.15rem}
 .story .lead{font-size:1.3rem; line-height:1.45}
 .story .next{font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:700; font-size:1.2rem; margin-top:1.75rem}
-mark{background:var(--saffron); color:#1D2B24; font-weight:600; padding:.05em .3em; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+mark{background:var(--saffron); color:var(--on); font-weight:600; padding:.05em .3em; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
 .shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:2.75rem 0 0}
 .shots figure{margin:0}
 .shot{aspect-ratio:1; border-radius:4px; font-size:.8rem}
@@ -103,9 +103,6 @@ mark{background:var(--saffron); color:#1D2B24; font-weight:600; padding:.05em .3
 .gallery img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; display:block}
 .gallery figcaption{font-size:.85rem; color:var(--muted); margin-top:.45rem; line-height:1.35}
 .gal-hint{font-size:.8rem; color:var(--muted); margin:.4rem 0 0}
-.stats-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr)); gap:1rem .75rem; margin:0 0 2.5rem; padding:1.1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-.stats-row b{display:block; font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:800; font-size:1.6rem; line-height:1; letter-spacing:-.02em}
-.stats-row span{display:block; color:var(--muted); font-size:.78rem; line-height:1.3; margin-top:.35rem}
 .note{display:flex; align-items:flex-end; gap:.35rem; margin:-.6rem 0 1.1rem; color:var(--saffron); font-family:"Caveat","Bradley Hand","Segoe Print",cursive; font-size:1.45rem; font-weight:600; line-height:1; transform:rotate(-2deg)}
 .note-arrow{width:48px; height:38px; flex:none}
 .note-left{padding-left:.5rem}
@@ -145,14 +142,15 @@ mark{background:var(--saffron); color:#1D2B24; font-weight:600; padding:.05em .3
 .libcard .lc b{display:block; font-size:1.15rem; font-weight:800; letter-spacing:-.01em}
 .libcard:hover .lc b{color:var(--saffron)}
 .libcard .lc small{display:block; font-size:.9rem; color:var(--muted); margin-top:.28rem; line-height:1.45}
-</style>
+:root{--on:#FFFFFF}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on:#FFFFFF}}:root[data-theme="dark"]{--on:#FFFFFF}</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
   <a class="site-nav__brand" href="/">Nicolas Perez</a>
   <div class="site-nav__links">
-    <a href="/story.html" aria-current="page">Story</a>
-    <a href="/now.html">Now</a>
+    <a href="/story" aria-current="page">Story</a>
+    <a href="/work">Work</a>
+    <a href="/now">Now</a>
     <a href="https://nicocun.substack.com/">Writing</a>
     <a href="/books/">Library</a>
   </div>
@@ -164,13 +162,6 @@ mark{background:var(--saffron); color:#1D2B24; font-weight:600; padding:.05em .3
   <h1>Hi, I'm Nico.</h1>
   <p class="fullname">Nicolas Perez Diaz</p>
   <p class="sub">18. From <span class="mx">Cancún, Mexico</span>. Based in Ubud, Bali.</p>
-  <div class="stats-row" aria-label="Key numbers">
-    <div><b>1,200+</b><span>videos since age 6</span></div>
-    <div><b>90+</b><span>podcast episodes</span></div>
-    <div><b>60M+</b><span>subs on my biggest guest's channel</span></div>
-    <div><b>400+</b><span>hours assisting yoga trainings</span></div>
-    <div><b>20</b><span>countries in two years</span></div>
-  </div>
 
   <div class="story">
     <p class="lead">When I started my YouTube channel at six, my dad helped me create the account and upload my first video. Then he told me to "figure it out." So I did. Eleven years, <strong>1,200+ videos, millions of views, and several channels past 10,000 subscribers</strong> later, I haven't stopped building.</p>
@@ -183,7 +174,7 @@ mark{background:var(--saffron); color:#1D2B24; font-weight:600; padding:.05em .3
 
     <p>At 8, I sold print-on-demand shirts and made $200.</p>
 
-    <p>At 9, I started <strong>running multiple Minecraft servers</strong>. At 11, I saw my brother listening to a podcast and thought it looked fun. <strong>That same day, I recorded my very first episode</strong>, with him as my first guest. Then I started <strong>cold-emailing people</strong>. As I was experimenting with email subject lines, I wondered who was the world's youngest podcaster. I did some research and the most official media site I could find claimed a 13-year old was the world's youngest podcaster. But I was 11! So <strong>"The World's Youngest Podcaster"</strong> became my best performing email subject. Since then, I've done 90+ episodes on my podcast, <a href="https://www.youtube.com/playlist?list=PLDmDacReuOareZ1eq7wji2y3CR7DPAqH-" target="_blank" rel="noopener">Nicocast</a>, with guests like <strong>IShowSpeed</strong> (<strong>his first interview ever</strong>, back when he had around 4M subscribers; he now has 60M+), <strong>Yes Theory</strong> (10M+), and <a href="https://www.youtube.com/watch?v=YX2UBsSM5_0" target="_blank" rel="noopener">Jamie Rawsthorne</a>, amongst many other top creators, company founders, VCs, top Mexican actors, and people who like to think differently and dream big.</p>
+    <p>At 9, I started <strong>running multiple Minecraft servers</strong>. At 11, I saw my brother listening to a podcast and thought it looked fun. <strong>That same day, I recorded my very first episode</strong>, with him as my first guest. Then I started <strong>cold-emailing people</strong>. As I was experimenting with email subject lines, I wondered who was the world's youngest podcaster. I did some research and the most official media site I could find claimed a 13-year old was the world's youngest podcaster. But I was 11! So <strong>"The World's Youngest Podcaster"</strong> became my best performing email subject. Since then, I've done over 100 interviews on my podcast, <a href="https://www.youtube.com/playlist?list=PLDmDacReuOareZ1eq7wji2y3CR7DPAqH-" target="_blank" rel="noopener">Nicocast</a>, with guests like <strong>IShowSpeed</strong> (<strong>his first interview ever</strong>, back when he had around 4M subscribers; he now has 60M+), <strong>Yes Theory</strong> (10M+), and <a href="https://www.youtube.com/watch?v=YX2UBsSM5_0" target="_blank" rel="noopener">Jamie Rawsthorne</a>, amongst many other top creators, company founders, VCs, top Mexican actors, and people who like to think differently and dream big.</p>
     <div class="note note-left"><svg class="note-arrow" viewBox="0 0 60 50" aria-hidden="true"><path d="M52 44 C 40 40, 18 34, 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16 L10 6 L17 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>yes, really.</span></div>
 
     <p>I keep catching people right before they blow up. The podcast is making a comeback soon, with the first Season 2 guests already booked.</p>

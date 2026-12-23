@@ -10,6 +10,8 @@
     { "source": "/story", "destination": "/story.html" },
     { "source": "/story/", "destination": "/story.html" },
     { "source": "/now", "destination": "/now.html" },
-    { "source": "/now/", "destination": "/now.html" }
+    { "source": "/now/", "destination": "/now.html" },
+    { "source": "/work", "destination": "/work.html" },
+    { "source": "/work/", "destination": "/work.html" }
   ]
 }

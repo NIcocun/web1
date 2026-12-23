@@ -24,14 +24,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF0E8; --ink:#1D2B24; --muted:#5A685F; --saffron:#D9901A; --line:#CDD3C5;
+  --paper:#FFFFFF; --ink:#16181D; --muted:#5B606B; --saffron:#1F45C4; --line:#DDE1EA;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--paper:#141C18; --ink:#E4E9DF; --muted:#9AA89F; --saffron:#EBA83A; --line:#2D3A33}
+  :root:not([data-theme="light"]){--paper:#FFFFFF; --ink:#16181D; --muted:#5B606B; --saffron:#1F45C4; --line:#DDE1EA}
 }
-:root[data-theme="dark"]{--paper:#141C18; --ink:#E4E9DF; --muted:#9AA89F; --saffron:#EBA83A; --line:#2D3A33}
+:root[data-theme="dark"]{--paper:#FFFFFF; --ink:#16181D; --muted:#5B606B; --saffron:#1F45C4; --line:#DDE1EA}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0; background:var(--paper); color:var(--ink); font-family:"Literata",Georgia,"Times New Roman",serif; font-size:1.075rem; line-height:1.65; -webkit-font-smoothing:antialiased}
 a{color:inherit; text-decoration-color:var(--saffron); text-decoration-thickness:2px; text-underline-offset:.2em}
@@ -55,14 +55,15 @@ h1{font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:800; font
 h2{font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:800; font-size:1.35rem; letter-spacing:-.01em; margin:0 0 .7rem}
 .blk p{margin:0 0 1.05rem}
 footer{border-top:1px solid var(--line); padding-top:1.3rem; color:var(--muted); font-size:.92rem}
-</style>
+:root{--on:#FFFFFF}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on:#FFFFFF}}:root[data-theme="dark"]{--on:#FFFFFF}</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
   <a class="site-nav__brand" href="/">Nicolas Perez</a>
   <div class="site-nav__links">
-    <a href="/story.html">Story</a>
-    <a href="/now.html" aria-current="page">Now</a>
+    <a href="/story">Story</a>
+    <a href="/work">Work</a>
+    <a href="/now" aria-current="page">Now</a>
     <a href="https://nicocun.substack.com/">Writing</a>
     <a href="/books/">Library</a>
   </div>
@@ -71,6 +72,7 @@ footer{border-top:1px solid var(--line); padding-top:1.3rem; color:var(--muted);
   <p class="eyebrow">Updated November 28, 2026</p>
   <h1>What I'm Focused On Now</h1>
   <p class="lede">A snapshot of what life looks like at the moment, written on November 28, 2026.</p>
+  <p style="margin:-1.2rem 0 2rem; color:var(--saffron)">I'm updating this page. Check back tomorrow, December 24.</p>
 
   <section class="blk">
     <h2>Location</h2>
