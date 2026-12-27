@@ -11,6 +11,8 @@
     { "source": "/story/", "destination": "/story.html" },
     { "source": "/now", "destination": "/now.html" },
     { "source": "/now/", "destination": "/now.html" },
+    { "source": "/podcast", "destination": "/podcast.html" },
+    { "source": "/podcast/", "destination": "/podcast.html" },
     { "source": "/work", "destination": "/work.html" },
     { "source": "/work/", "destination": "/work.html" }
   ]
